@@ -38,6 +38,15 @@ body{ background:var(--page); color:var(--ink); font-family:var(--font-b); }
 }
 .stagewrap:fullscreen{ background:var(--bg); align-items:center; }
 .stagewrap:fullscreen .stage{ width:min(100vw, calc(100vh * 16 / 9)); border-radius:0; border:0; }
+.stagewrap:-webkit-full-screen{ background:var(--bg); align-items:center; width:100%; height:100%; }
+.stagewrap:-webkit-full-screen .stage{ width:min(100vw, calc(100vh * 16 / 9)); border-radius:0; border:0; }
+/* fallback when the browser refuses real full screen (iPhone, in-app browsers, embedded previews) */
+.stagewrap.fake-fs{ position:fixed; inset:0; z-index:9999; background:var(--bg); align-items:center; height:100vh; height:100dvh; }
+.stagewrap.fake-fs .stage{ width:min(100vw, calc(100vh * 16 / 9)); width:min(100vw, calc(100dvh * 16 / 9)); border-radius:0; border:0; }
+body.fake-fs-on{ overflow:hidden; }
+.fsx{ display:none; position:absolute; top:10px; right:10px; z-index:2; width:36px; height:36px; border-radius:50%; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); font:600 16px/1 var(--font-b); cursor:pointer; opacity:.55; }
+.fsx:hover, .fsx:focus-visible{ opacity:1; }
+.stagewrap.fake-fs .fsx{ display:block; }
 .export .nav,.export .hint{ display:none !important; }
 .export .deck{ padding:0; } .export .stage{ width:100vw; border:0; border-radius:0; }
 
@@ -434,6 +443,7 @@ p{ margin:0; }
 <div class="deck">
 <div class="main">
   <div class="stagewrap" id="stagewrap">
+  <button class="fsx" id="fsx" aria-label="Exit full screen">✕</button>
   <div class="stage" id="stage" aria-live="polite">
 
 
@@ -953,10 +963,20 @@ p{ margin:0; }
   function broadcast(){ if (bc && !fromRemote) try { bc.postMessage({ s:cur, b:beat }); } catch (e) {} }
 
   /* ---------- controls ---------- */
+  var fsw = $('#stagewrap');
+  function realFs(){ return document.fullscreenElement || document.webkitFullscreenElement; }
+  function syncFsBtn(){ $('#fsbtn').textContent = (realFs() || fsw.classList.contains('fake-fs')) ? 'Exit full screen' : 'Full screen'; }
+  function fakeFs(on){ fsw.classList.toggle('fake-fs', on); document.body.classList.toggle('fake-fs-on', on); syncFsBtn(); }
   function fullscreen(){
-    var w = $('#stagewrap');
-    try { if (document.fullscreenElement) document.exitFullscreen(); else if (w.requestFullscreen){ var p = w.requestFullscreen(); if (p && p.catch) p.catch(function(){}); } } catch (e) {}
+    if (fsw.classList.contains('fake-fs')){ fakeFs(false); return; }
+    if (realFs()){ (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+    var req = fsw.requestFullscreen || fsw.webkitRequestFullscreen;
+    if (!req){ fakeFs(true); return; }
+    try { var p = req.call(fsw); if (p && p.then) p.catch(function(){ fakeFs(true); }); } catch (e) { fakeFs(true); }
   }
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(function(n){ document.addEventListener(n, syncFsBtn); });
+  document.addEventListener('webkitfullscreenerror', function(){ fakeFs(true); });
+  $('#fsx').addEventListener('click', function(){ fakeFs(false); });
   $('#prev').addEventListener('click', prev);
   $('#next').addEventListener('click', next);
   $('#stage').addEventListener('click', function(e){ if (!e.target.closest('button,a,summary')) next(); });
@@ -971,6 +991,7 @@ p{ margin:0; }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ prev(); e.preventDefault(); }
     else if (e.key === 'p' || e.key === 'P') setPresenter(!ppOn);
     else if (e.key === 'f' || e.key === 'F') fullscreen();
+    else if (e.key === 'Escape' && fsw.classList.contains('fake-fs')) fakeFs(false);
     else if (e.key === 't' || e.key === 'T') toggleTimer();
   });
 
