@@ -19,9 +19,9 @@ Open the page twice to present: one window on the projector (F), one on the lapt
 
 ## Files
 - `index.html`: the deck, a single self-contained file that works offline.
-- `Figure-FIGR-Slides.pdf`: the 10 slides as a PDF backup.
+- `Figure-FIGR-Slides.pdf`: the 8 slides as a PDF backup.
 
 ## Speakers
-Shohjahon Hakimov (slides 1–3) · Sofia Neves Gonçalves (4–5) · Gabriel Bosisio (6–8) · Hamid Asadi (9–10)
+Shohjahon Hakimov (slides 1–3) · Sofia Neves Gonçalves (4–5) · Gabriel Bosisio (6) · Hamid Asadi (7–8)
 
 Data as of 12–13 November 2026, from Figure's SEC filings (10-K FY2025, Q2 10-Q, Q3 8-K) and StockAnalysis. Claims by Morpheus Research, a short seller, are presented as allegations. Course work, not investment advice.

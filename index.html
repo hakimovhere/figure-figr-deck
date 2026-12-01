@@ -56,6 +56,29 @@ p{ margin:0; }
 .alleged{ display:inline-block; font:600 var(--t-tiny)/1 var(--font-m); color:var(--warn); background:var(--warn-soft); border:1px solid #E6C46B; padding:.35em .6em; border-radius:999px; letter-spacing:.04em; vertical-align:middle; white-space:nowrap; }
 .src{ font:500 var(--t-tiny)/1.3 var(--font-m); color:var(--muted); text-align:center; }
 
+
+/* ---------- market situation, one slide (v3) ---------- */
+.ms2{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--gap); width:100%; }
+.ms2 .fpanel{ padding:1cqw 1.6cqw; gap:.3cqw; }
+.cmp.ms{ font-size:1.4cqw; }
+.cmp.ms td{ padding:.36cqw .4cqw; }
+.cmp.ms td:nth-child(2){ font:500 1.45cqw/1 var(--font-d); }
+.cmp.ms td:nth-child(3){ font:700 1.6cqw/1 var(--font-d); color:var(--ink); }
+.cmp.ms tr.tot td:first-child{ font-weight:700; }
+.cmp.ms td.up, .cmp.ms td.ch, .cmp.ms td.wn{ font:700 1.3cqw/1 var(--font-d); width:12%; }
+.cmp.ms td.ch{ color:var(--muted); } .cmp.ms td.wn{ color:var(--warn); }
+.cmp.ms small{ display:inline; margin-left:.5cqw; font-size:1.05cqw; font-weight:400; }
+.cmp.ms .kt{ font-size:.85cqw; }
+.cmp.ms tr.hd td{ font:600 1.05cqw/1 var(--font-m); color:var(--muted); letter-spacing:.06em; }
+.ctab{ width:100%; border-collapse:separate; border-spacing:0; background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden; font-size:1.35cqw; }
+.ctab th{ font:600 1.05cqw/1 var(--font-m); letter-spacing:.06em; text-transform:uppercase; color:var(--accent); text-align:left; padding:.75cqw 1.4cqw .5cqw; border-bottom:1px solid var(--line); }
+.ctab td{ padding:.6cqw 1.4cqw; border-bottom:1px dashed var(--line); color:var(--ink); line-height:1.3; vertical-align:middle; }
+.ctab tr:last-child td{ border-bottom:0; }
+.ctab td.ty{ color:var(--muted); white-space:nowrap; width:1%; }
+.ctab td.co{ font:700 1.65cqw/1.1 var(--font-d); white-space:nowrap; width:1%; }
+.ctab .alleged{ margin-left:.4cqw; }
+.bottom.ms{ font-size:1.75cqw; padding:1cqw 2cqw; }
+
 /* ---------- motion ---------- */
 .slide.enter .rise{ animation:rise .6s cubic-bezier(.2,.7,.2,1) both; animation-delay:calc(var(--d,0) * 100ms); }
 @keyframes rise{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:none; } }
@@ -526,92 +549,44 @@ p{ margin:0; }
     <p class="src">Median days from application to money: Figure IPO prospectus (S-1, 2025) · Q3 2026 results (8-K)</p>
   </section>
 
-  <!-- 8 MARKET -->
+  <!-- 6 MARKET SITUATION (Gabriel, one slide, from his table PDF) -->
   <section class="slide" id="s8" aria-label="Slide 6: Market situation" hidden>
-    <div class="head rise"><p class="eyebrow">Market situation</p><h2>Banks still make 4 in 5 home-equity loans</h2></div>
-    <div class="fill" style="flex-direction:column;gap:1.8cqw">
-      <div class="share" id="share" data-step="1">
-        <div class="bar"><i class="b1" style="--w:45.6%">Banks 46%</i><i class="b2" style="--w:35.5%">Credit unions 36%</i><i class="b3" style="--w:13.4%">Non-banks 13%</i><i class="b4" style="--w:5.5%"></i></div>
-        <div class="legend"><span>US home-equity loans, 2025</span><span>Figure = <b>biggest non-bank</b></span></div>
-      </div>
-      <div class="cols">
-        <div class="col inc" data-step="2"><h3>Old players</h3>
-          <div class="row"><b>BANKS</b>Bank of America · PNC · Citizens</div>
-          <div class="row"><b>LOAN REGISTRY</b>ICE (MERS)</div></div>
-        <div class="col fin" data-step="3"><h3>New players</h3>
-          <div class="row"><b>ONLINE LENDERS</b>Rocket · Better · Achieve</div>
-          <div class="row"><b>HOME EQUITY</b>Hometap · Point</div>
-          <div class="row"><b>TOKENS</b>Securitize · Canton</div></div>
-      </div>
-      <p class="bottom" data-step="4">Figure's edge: <span class="hl">more buyers → better prices → more lenders</span></p>
-    </div>
-    <p class="src">CFPB loan data via HousingWire (2026)</p>
-  </section>
-
-  <!-- 9 INCOME STATEMENT -->
-  <section class="slide" id="s9" aria-label="Slide 7: Income statement" hidden>
-    <div class="head rise"><p class="eyebrow">Risk and value assessment · 1/3 · Income statement</p><h2>Sales and profit grow fast, year after year</h2></div>
-    <div class="fill" style="flex-direction:column;gap:1.6cqw">
-      <div class="fin2">
-        <div class="fpanel" data-step="1"><span class="n">Each year · $ million</span>
-          <div class="yrs">
-            <div class="yg"><div class="yb"><i class="r" style="--h:.50"><em>341</em></i><i class="p" style="--h:.03"><em>20</em></i></div><span>2024</span></div>
-            <div class="yg"><div class="yb"><i class="r" style="--h:.75"><em>507</em></i><i class="p" style="--h:.20"><em>134</em></i></div><span>2025</span></div>
-            <div class="yg"><div class="yb"><i class="r" style="--h:1"><em>680</em></i><i class="p" style="--h:.33"><em>222</em></i></div><span>2026 <small>(9 months)</small></span></div>
-          </div>
-          <div class="lg"><span><i class="r"></i>Revenue</span><span><i class="p"></i>Profit</span></div></div>
-        <div class="fpanel"><span class="n" data-step="2">This quarter vs a year ago</span>
-          <table class="cmp">
-            <tr class="hd" data-step="2"><td></td><td>Q3 2025</td><td>Q3 2026</td><td>change</td></tr>
-            <tr data-step="2"><td>Revenue</td><td>$156m</td><td>$287m</td><td class="up">+84%</td></tr>
-            <tr data-step="2"><td>Profit before tax</td><td>$58m</td><td>$102m</td><td class="up">+75%</td></tr>
-            <tr data-step="2"><td>Loans made <span class="kt">incl. Kiavi $0.7bn</span></td><td>$2.5bn</td><td>$5.8bn</td><td class="up">+135%</td></tr>
-            <tr data-step="3"><td>Profit after tax</td><td>$90m</td><td>$89m</td><td class="dn">flat*</td></tr>
-            <tr data-step="3"><td>Profit per share</td><td>$0.34</td><td>$0.36</td><td class="dn">+6%</td></tr>
-          </table>
-          <p class="fnote" data-step="3">*last year had a one-off $31.5m tax gain · shares doubled after the IPO</p></div>
-      </div>
-      <p class="bottom" data-step="4"><span class="hl">44%</span> of Q3 profit is an estimate, not cash yet</p>
-    </div>
-    <p class="src">Q3 2026 results (8-K) · Q4 2025 results · Form 10-K FY2025</p>
-  </section>
-
-  <!-- 10 BALANCE SHEET + CASH FLOW + KIAVI -->
-  <section class="slide" id="s10" aria-label="Slide 8: Balance sheet, cash flow and Kiavi" hidden>
-    <div class="head rise"><p class="eyebrow">Risk and value assessment · 2/3 · Balance sheet, cash flow, Kiavi</p><h2>Kiavi makes Figure bigger, but adds debt</h2></div>
-    <div class="fill" style="flex-direction:column;gap:1.4cqw">
-      <div class="fin2">
-        <div class="fpanel" data-step="1"><span class="n">Balance sheet</span>
-          <table class="cmp">
-            <tr class="hd"><td></td><td>Dec 2025</td><td>Sep 2026</td></tr>
-            <tr><td>Total assets</td><td>$2.3bn</td><td>$4.2bn</td></tr>
-            <tr><td>Cash</td><td>$1.2bn</td><td>$1.6bn</td></tr>
-            <tr class="kv2"><td>Goodwill + intangibles <span class="kt">KIAVI</span><small>price paid above Kiavi's assets</small></td><td>$0</td><td>$0.53bn</td></tr>
-            <tr class="kv2"><td>Long-term debt <span class="kt">KIAVI</span></td><td>$0.23bn</td><td>$1.0bn</td></tr>
-            <tr><td>Own money (equity)</td><td>$1.24bn</td><td>$1.52bn</td></tr>
+    <div class="head rise"><p class="eyebrow">Assessment of the firm's market situation</p><h2>Revenue doubled; rivals come from banks and crypto</h2></div>
+    <div class="fill" style="flex-direction:column;gap:1cqw">
+      <div class="ms2">
+        <div class="fpanel" data-step="1"><span class="n">Income statement · $ million</span>
+          <table class="cmp ms">
+            <tr class="hd"><td></td><td>9M 2025</td><td>9M 2026</td><td>change</td></tr>
+            <tr><td>Revenue</td><td>347</td><td>680</td><td class="up">+96%</td></tr>
+            <tr><td>Total expenses</td><td>(258)</td><td>(458)</td><td class="ch">+77%</td></tr>
+            <tr class="tot"><td>Operating income</td><td>89</td><td>222</td><td class="up">+150%</td></tr>
+            <tr class="tot"><td>Income before tax</td><td>92</td><td>223</td><td class="up">+142%</td></tr>
+            <tr class="tot"><td>Net income<small>2025: one-off tax gain</small></td><td>119</td><td>222</td><td class="up">+86%</td></tr>
           </table></div>
-        <div class="fpanel" data-step="2"><span class="n">Cash flow · first half of the year</span>
-          <table class="cmp">
-            <tr class="hd"><td></td><td>H1 2025</td><td>H1 2026</td></tr>
-            <tr><td>Cash from operations</td><td>+$76m</td><td class="dn">−$73m</td></tr>
-            <tr><td>Cash from borrowing</td><td>+$51m</td><td>+$415m</td></tr>
-            <tr><td>Cash at 30 June<small>incl. restricted cash</small></td><td>$0.44bn</td><td>$1.53bn</td></tr>
-          </table>
-          <p class="fnote">Normal for lenders: making new loans uses cash, so the money comes from borrowing.</p></div>
+        <div class="fpanel" data-step="2"><span class="n">Balance sheet · $ million</span>
+          <table class="cmp ms">
+            <tr class="hd"><td></td><td>Dec 2025</td><td>Sep 2026</td><td>change</td></tr>
+            <tr><td>Cash &amp; equivalents</td><td>1,198</td><td>1,590</td><td class="up">+33%</td></tr>
+            <tr><td>Loans held for sale<small>made, not yet sold</small></td><td>404</td><td>644</td><td class="ch">+59%</td></tr>
+            <tr class="tot"><td>Total current assets</td><td>1,861</td><td>2,904</td><td class="ch">+56%</td></tr>
+            <tr class="tot"><td>Total assets</td><td>2,318</td><td>4,164</td><td class="ch">+80%</td></tr>
+            <tr class="tot kv2"><td>Total liabilities <span class="kt">KIAVI DEBT</span></td><td>1,080</td><td>2,646</td><td class="wn">+145%</td></tr>
+            <tr class="tot"><td>Total equity</td><td>1,237</td><td>1,519</td><td class="up">+23%</td></tr>
+          </table></div>
       </div>
-      <div class="kstrip" data-step="3">
-        <div class="kh">Kiavi<small>bought 1 Sep 2026 · lends to property investors</small></div>
-        <div class="kc"><b>$590m</b><span>price paid</span></div>
-        <div class="kc warn"><b>$51m</b><span>interest a year ($600m debt at 8.5%)</span></div>
-        <div class="kc warn"><b>↓ 8–18%</b><span>Figure's own loans in Q4 without Kiavi*</span></div>
-      </div>
+      <table class="ctab" data-step="3">
+        <tr><th>Competitor type</th><th>Competitor</th><th>Why relevant</th></tr>
+        <tr><td class="ty">Traditional incumbent</td><td class="co">JPMorgan Chase</td><td>Biggest US bank: mortgages, loan servicing, securitization, and HELOCs again since late 2025, all on traditional bank systems</td></tr>
+        <tr data-step="4"><td class="ty">Fintech competitor</td><td class="co">Goldfinch</td><td>Blockchain private-credit platform linking investors to real-world loans <span class="alleged">token holders voted to wind it down, June 2026</span></td></tr>
+      </table>
+      <p class="bottom ms" data-step="5">Key takeaway: <span class="hl">loan, funding, servicing, securitization and settlement on one blockchain</span></p>
     </div>
-    <p class="src">Q3 2026 results (8-K) · Form 10-Q H1 2026 · Kiavi 8-K · *our calculation: Q4 forecast $6.2–6.7bn minus ~$2bn Kiavi, vs $5.1bn in Q3</p>
+    <p class="src">Figure Q3 2026 results (8-K, unaudited, 30 Sep 2026) · Form 10-K FY2025 · Goldfinch governance vote GIP-87 (June 2026) · Chase HELOC relaunch (Bankrate)</p>
   </section>
 
   <!-- 11 RISKS -->
-  <section class="slide" id="s11" aria-label="Slide 9: Risks" hidden>
-    <div class="head rise"><p class="eyebrow">Risk and value assessment · 3/3 · Risks</p><h2>Risks the blockchain cannot stop</h2></div>
+  <section class="slide" id="s11" aria-label="Slide 7: Risks" hidden>
+    <div class="head rise"><p class="eyebrow">Risk and value assessment · Risks</p><h2>Risks the blockchain cannot stop</h2></div>
     <div class="fill" style="flex-direction:column;gap:1.4cqw">
       <p class="rlab rise" style="--d:1">Technology</p>
       <div class="cards c4 sm" data-step="1">
@@ -632,7 +607,7 @@ p{ margin:0; }
   </section>
 
   <!-- 10 CHECKLIST + RECOMMENDATION -->
-  <section class="slide" id="srec" aria-label="Slide 10: Checklist and recommendation" hidden>
+  <section class="slide" id="srec" aria-label="Slide 8: Checklist and recommendation" hidden>
     <div class="head rise"><p class="eyebrow">Recommendation · our VC + PE checklist</p><h2>Great company, too expensive</h2></div>
     <div class="fill" style="flex-direction:column;gap:1.3cqw">
       <div class="score4">
@@ -757,43 +732,30 @@ p{ margin:0; }
            '» click: A credit union sells its loans on Connect: 4.3 billion dollars in Q3, up 276 percent. Without Figure: spreadsheets, paper notes sent by post, weeks.',
            '» click: An investor borrows against loans it already holds, on Prime: 588 million dollars of offers. Without Figure: a normal bank loan, which the short seller says is even cheaper.',
            'In all three cases Figure removes paperwork and waiting. It does not remove the risk that a borrower stops paying.'],
-      hand:'“[Speaker 3] will show who Figure competes with, and its numbers.”',
+      hand:'“[Speaker 3] will show Figure\'s numbers and who it competes with.”',
       qa:[['Where do 10 and 42 days come from?','Figure\'s IPO prospectus: median days from application to funding.'],
           ['Is the speed thanks to the blockchain?','Mostly not. It comes from automatic checks. The chain helps later, when the loan is sold.'],
           ['What is Connect?','Figure\'s marketplace where lenders sell loans to investors.'],
           ['What is Prime?','A Figure product where you can borrow against loans recorded on the chain.']] },
-    { who:2, t:50, title:'Market situation',
-      key:'Banks still dominate; Figure is the biggest non-bank.',
-      say:['» click: Who else does this? Banks and credit unions still make 4 in 5 of these loans. Figure is the biggest non-bank. Non-bank lending grew about 140 percent in two years, banks only 7 to 20. That attracts rivals.',
-           '» click: The old players: Bank of America, PNC, Citizens, and ICE, which runs the industry\'s loan registry. Banks have cheaper money from deposits, but slow paperwork.',
-           '» click: The new players: online lenders like Rocket and Better, home-equity firms like Hometap, and token platforms like Securitize.',
-           '» click: Figure\'s edge: more buyers on its marketplace mean better prices, which bring more lenders.'],
-      hand:'“Now Figure\'s numbers.”',
-      qa:[['Why can banks still win?','Cheaper money from deposits, and customer trust. Their weakness is slow paperwork.'],
-          ['Do interest rates matter?','Yes. People with cheap mortgages borrow with a HELOC instead of refinancing. If mortgage rates fall a lot, demand could move back to refinancing.']] },
-    { who:2, t:80, title:'Income statement',
-      key:'Revenue and profit grow fast; profit per share much less.',
-      say:['Now the income statement.',
-           '» click: Year by year: revenue went from 341 million in 2024 to 507 million in 2025, and 680 million in just the first nine months of 2026. Profit went from 20 million to 134 million, and 222 million so far this year.',
-           '» click: Q3 against a year ago: revenue up 84 percent, profit before tax up 75 percent. Loans made more than doubled, to 5.8 billion; 0.7 billion of that is Kiavi.',
-           '» click: Two warnings. Profit after tax was flat, because last year had a one-off tax gain. And profit per share rose only 6 percent, because the IPO doubled the shares.',
-           '» click: And 44 percent of Q3 profit is an estimate, the value of future fees for collecting loan payments. Not cash yet.'],
-      hand:'“Next, the balance sheet, where Kiavi shows up.”',
-      qa:[['Why did revenue grow less than loans?','Fees are loans times the fee rate. More loans added about 172 million dollars of fees a year on year; the lower fee rate, 5.2 down to 3.9 percent, took away about 75 million.'],
-          ['Why compare nine months of 2026 with full years?','Q4 2026 is not reported yet. Nine months of 2026 already beat all of 2025, which shows the growth.'],
-          ['Why was profit flat in Q3?','Q3 2025 had a one-off tax benefit of 31.5 million. Before tax, profit rose 75 percent.'],
-          ['What is the 44%?','A non-cash gain on servicing rights: the estimated value of collecting payments on loans Figure sold. 39.4 of the 89.3 million.']] },
-    { who:2, t:76, title:'Balance sheet, cash flow + Kiavi',
-      key:'Kiavi makes Figure bigger, but adds goodwill and debt.',
-      say:['Balance sheet and cash flow: this is where Kiavi shows up.',
-           '» click: From December to September total assets almost doubled, to 4.2 billion, with 1.6 billion of cash. Two lines come from Kiavi: 530 million of goodwill and intangibles, the price paid above Kiavi\'s own assets, and long-term debt up from 0.2 to 1 billion. Equity grew to 1.5 billion.',
-           '» click: Cash flow, first half: cash from operations fell from plus 76 to minus 73 million. Normal for a lender, because new loans use cash. Borrowing brought in 415 million.',
-           '» click: Kiavi in three numbers: 590 million price, 51 million of interest a year on the new debt, and without Kiavi, Q4 forecasts mean Figure\'s own loans fall 8 to 18 percent. Kiavi may be hiding a slowdown.'],
+    { who:2, t:206, title:'Market situation: numbers + competitors',
+      key:'Revenue almost doubled; liabilities rose with Kiavi; rivals are a big bank and an on-chain lender.',
+      say:['Now Figure\'s market situation: its numbers first, then who it competes with. All numbers are in millions of dollars.',
+           '» click: Income statement, first nine months of each year. Revenue almost doubled, from 347 to 680 million. Expenses grew too, from 258 to 458, but more slowly: plus 77 percent. So operating income grew two and a half times, from 89 to 222 million. Income before tax went from 92 to 223. Net income from 119 to 222 million, up 86 percent.',
+           'One detail: in 2025 net income was higher than income before tax, 119 against 92. That is a one-off tax gain last year. In 2026 the tax charge was only about 1.5 million, so the two lines are almost equal.',
+           '» click: Balance sheet, December 2025 against September 2026. Cash rose from 1.2 to 1.6 billion. Loans held for sale, that is loans Figure has made but not sold yet, rose from 404 to 644 million. Total assets almost doubled, to 4.2 billion.',
+           'The biggest jump is total liabilities: from 1.1 to 2.6 billion. Most of that is debt, including 600 million of new notes that paid for Kiavi, a lender to property investors that Figure bought in September. Equity grew from 1.24 to 1.52 billion, mainly from this year\'s profit.',
+           '» click: Who does Figure compete with? First, the traditional incumbent: JPMorgan Chase, the biggest US bank. It does mortgages, servicing and securitization, and since late 2025 it offers home-equity lines again. Banks have cheap money from deposits, but older, slower systems.',
+           '» click: Second, the fintech rival: Goldfinch, a blockchain platform that connected investors with real-world loans. In June 2026 its token holders voted to wind it down. That shows how hard on-chain lending is.',
+           '» click: Our key takeaway: Figure\'s edge is that everything happens in one system: making the loan, funding it, servicing it, packaging it for investors and settling the trade, all on one blockchain. A bank does these steps in separate systems.'],
       hand:'“[Speaker 4] covers the risks and our recommendation.”',
-      qa:[['What is goodwill?','The part of the price paid above the value of Kiavi\'s own assets: 319 million, plus 207 million of other intangibles such as the brand. If Kiavi does badly, it can be written down, which cuts profit.'],
-          ['How did you get 8 to 18 percent?','Kiavi added 677 million in its first month, about 2 billion a quarter. Q4 forecast 6.2 to 6.7 billion minus 2 billion is 4.2 to 4.7, against 5.1 in Q3.'],
-          ['Is negative operating cash flow bad?','Not for a lender: loans made for sale count as operating cash, so growth pushes it negative.'],
-          ['Why did debt rise so much?','Mainly the 600 million of 8.5 percent notes that paid for Kiavi, due 2031.']] },
+      qa:[['Why nine months, not full years?','Q3 2026 is the latest report. Nine months against nine months compares like with like.'],
+          ['Why was 2025 net income above income before tax?','A one-off tax benefit: about 27 million over the nine months, 31.5 million of it in Q3 2025.'],
+          ['Why did liabilities more than double?','Mostly debt: 600 million of 8.5 percent notes for Kiavi, due 2031, plus more YLDS funding and more money owed to loan owners.'],
+          ['What are loans held for sale?','Loans Figure has made but not yet sold: its inventory. If buyers slow down, this grows and ties up funding.'],
+          ['Is all that profit cash?','No. About 44 percent of Q3 profit is an estimated gain on servicing rights, the value of collecting future loan payments. Not cash yet.'],
+          ['Why JPMorgan?','The biggest US bank, and it does every step Figure does, on traditional systems. Bank of America, PNC and Citizens are also big home-equity lenders.'],
+          ['Is Goldfinch still a competitor?','Its token holders voted to wind it down in June 2026. It was the closest blockchain lending model, and its end shows how hard this is. Live on-chain credit platforms today include Maple and Centrifuge.'],
+          ['What is Figure\'s biggest threat?','Banks: cheaper money from deposits. If they modernise, Figure\'s speed edge shrinks.']] },
     { who:3, t:80, title:'Risks',
       key:'The blockchain protects records, not the business.',
       say:['Now the risks the blockchain cannot stop.',
