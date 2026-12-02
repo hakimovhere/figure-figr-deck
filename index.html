@@ -70,7 +70,7 @@ p{ margin:0; }
 .ms2{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--gap); width:100%; }
 .ms2 .fpanel{ padding:1cqw 1.6cqw; gap:.3cqw; }
 .cmp.ms{ font-size:1.4cqw; }
-.cmp.ms td{ padding:.36cqw .4cqw; }
+.cmp.ms td{ padding:.26cqw .4cqw; }
 .cmp.ms td:nth-child(2){ font:500 1.45cqw/1 var(--font-d); }
 .cmp.ms td:nth-child(3){ font:700 1.6cqw/1 var(--font-d); color:var(--ink); }
 .cmp.ms tr.tot td:first-child{ font-weight:700; }
@@ -81,12 +81,13 @@ p{ margin:0; }
 .cmp.ms tr.hd td{ font:600 1.05cqw/1 var(--font-m); color:var(--muted); letter-spacing:.06em; }
 .ctab{ width:100%; border-collapse:separate; border-spacing:0; background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden; font-size:1.35cqw; }
 .ctab th{ font:600 1.05cqw/1 var(--font-m); letter-spacing:.06em; text-transform:uppercase; color:var(--accent); text-align:left; padding:.75cqw 1.4cqw .5cqw; border-bottom:1px solid var(--line); }
-.ctab td{ padding:.6cqw 1.4cqw; border-bottom:1px dashed var(--line); color:var(--ink); line-height:1.3; vertical-align:middle; }
+.ctab td{ padding:.42cqw 1.4cqw; border-bottom:1px dashed var(--line); color:var(--ink); line-height:1.3; vertical-align:middle; }
 .ctab tr:last-child td{ border-bottom:0; }
 .ctab td.ty{ color:var(--muted); white-space:nowrap; width:1%; }
 .ctab td.co{ font:700 1.65cqw/1.1 var(--font-d); white-space:nowrap; width:1%; }
 .ctab .alleged{ margin-left:.4cqw; }
-.bottom.ms{ font-size:1.75cqw; padding:1cqw 2cqw; }
+.bottom.ms{ font-size:1.75cqw; padding:.8cqw 2cqw; }
+#s8 .src{ flex-shrink:0; }
 
 /* ---------- motion ---------- */
 .slide.enter .rise{ animation:rise .6s cubic-bezier(.2,.7,.2,1) both; animation-delay:calc(var(--d,0) * 100ms); }
@@ -485,6 +486,7 @@ p{ margin:0; }
       </div>
       <div class="chips" data-step="4"><span>Founded <b>2018</b></span><span>On Nasdaq <b>since Sept 2025</b></span><span>Q3 revenue <b>$287m</b> (+84%)</span><span>Founders: <b>68%</b> of votes</span></div>
     </div>
+    <p class="src">Form 10-K FY2025 · Q3 2026 results</p>
   </section>
 
   <!-- 3 HOW IT WORKS + STRENGTHS -->
@@ -506,6 +508,7 @@ p{ margin:0; }
         <div class="gi stat" data-step="6"><em>87%</em><span>of Figure's loans used it in 2025 (2% in 2024)</span></div>
       </div>
     </div>
+    <p class="src">Form 10-K FY2025 · Provenance documentation</p>
   </section>
 
   <!-- 5 WEAKNESSES -->
@@ -519,6 +522,7 @@ p{ margin:0; }
       </div>
       <p class="bottom" data-step="4">Verdict: <span class="hl">a useful record</span>, but one group controls it</p>
     </div>
+    <p class="src">Short seller = a fund that profits if the share price falls (Morpheus Research, Apr 2026); Figure disputes the claims</p>
   </section>
 
   <!-- 5 FINANCIAL SERVICE: SPEED + USERS -->
@@ -553,12 +557,13 @@ p{ margin:0; }
         <div class="card" data-step="5"><span class="n">Investor</span><div class="ur"><span class="big">$588m</span><p>to borrow against its loans<br><b>Without:</b> a normal bank loan</p></div></div>
       </div>
     </div>
+    <p class="src">Median days from application to money: Figure IPO prospectus (S-1, 2025) · Q3 2026 results (8-K)</p>
   </section>
 
   <!-- 6 MARKET SITUATION (Gabriel, one slide, from his table PDF) -->
   <section class="slide" id="s8" aria-label="Slide 6: Market situation" hidden>
     <div class="head rise"><p class="eyebrow">Assessment of the firm's market situation</p><h2>Revenue doubled; rivals come from banks and crypto</h2></div>
-    <div class="fill" style="flex-direction:column;gap:1cqw">
+    <div class="fill" style="flex-direction:column;gap:.8cqw">
       <div class="ms2">
         <div class="fpanel" data-step="1"><span class="n">Income statement · $ million</span>
           <table class="cmp ms">
@@ -587,6 +592,7 @@ p{ margin:0; }
       </table>
       <p class="bottom ms" data-step="5">Key takeaway: <span class="hl">loan, funding, servicing, securitization and settlement on one blockchain</span></p>
     </div>
+    <p class="src">Figure Q3 2026 results (8-K, unaudited, 30 Sep 2026) · Form 10-K FY2025 · Goldfinch governance vote GIP-87 (June 2026) · Chase HELOC relaunch (Bankrate)</p>
   </section>
 
   <!-- 11 RISKS -->
@@ -608,6 +614,7 @@ p{ margin:0; }
         <div class="risk"><b>Second in line</b><span>paid after the mortgage (2008)</span></div>
       </div>
     </div>
+    <p class="src">Form 10-K FY2025 · Q3 2026 results · California DOJ breach notice · "claim" = Morpheus Research (short seller)</p>
   </section>
 
   <!-- 10 CHECKLIST + RECOMMENDATION -->
@@ -631,6 +638,7 @@ p{ margin:0; }
       </div>
       <p class="bottom" data-step="6">Value Figure as <span class="hl">a lender</span>, not as a blockchain company</p>
     </div>
+    <p class="src">27× = $25.67 ÷ $0.96 profit per share (last 4 quarters) · 18× = on Q3 × 4 · StockAnalysis, 13 Nov 2026</p>
   </section>
 
   </div>
