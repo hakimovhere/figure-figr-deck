@@ -133,6 +133,22 @@ p{ margin:0; }
 .stat .s{ font-size:var(--t-small); color:var(--muted); line-height:1.3; }
 .stat.warnc{ background:var(--warn-soft); border-color:#E6C46B; } .stat.warnc .v{ color:var(--warn); }
 .chips{ display:flex; gap:.8cqw; flex-wrap:wrap; justify-content:center; }
+.bc{ width:100%; overflow:visible; }
+.bc .nd{ fill:var(--surface); stroke:var(--line-strong); stroke-width:1.5; }
+.bc .nd.blk{ fill:var(--navy); stroke:var(--navy); }
+.bc .nd.fin{ fill:var(--good-soft); stroke:var(--good); stroke-width:2; }
+.bc .hd{ font:600 13px var(--font-m); fill:var(--accent); letter-spacing:.08em; text-transform:uppercase; }
+.bc .tt{ font:700 22px var(--font-d); fill:var(--ink); } .bc .tt.w{ fill:#fff; }
+.bc .sb{ font:400 16px var(--font-b); fill:var(--muted); } .bc .sb.g{ fill:#9FB0C6; } .bc .sb .b{ font-weight:700; fill:var(--ink); }
+.bc .ms{ font:600 12.5px var(--font-m); fill:var(--accent); letter-spacing:.04em; } .bc .ms.m{ fill:var(--mint); } .bc .ms.k{ fill:var(--muted); text-transform:uppercase; } .bc .ms.gd{ fill:var(--good); }
+.bc .fp{ font:600 22px var(--font-m); fill:var(--mint); }
+.bc .doc{ fill:var(--accent-soft); stroke:var(--accent); stroke-width:2; stroke-linejoin:round; }
+.bc .cap{ font:400 15px var(--font-b); fill:var(--muted); } .bc .cap.bad{ fill:var(--bad); font-weight:600; }
+.bc .ln{ fill:none; stroke:var(--edge); stroke-width:1.8; }
+.bc .ll{ font:500 12.5px var(--font-m); fill:var(--muted); }
+.bc .vd{ fill:var(--surface); stroke:var(--line-strong); stroke-width:1.6; } .bc .vd.on{ fill:var(--accent); stroke:var(--accent); }
+.bc .big{ font:800 30px var(--font-d); fill:var(--ink); }
+.bc .ck{ font:700 17px var(--font-b); fill:var(--good); } .bc .ck .ct{ fill:var(--ink); font-weight:600; }
 .lf{ width:100%; flex:1; min-height:0; overflow:visible; }
 .lf .nd{ fill:var(--surface); stroke:var(--line-strong); stroke-width:1.5; }
 .lf .nd.hero{ stroke:var(--accent); stroke-width:3; }
@@ -563,11 +579,48 @@ p{ margin:0; }
     <div class="head rise"><p class="eyebrow">Details on the blockchain · 1/2</p><h2>One shared record of who owns each loan</h2>
       <p class="sub">Name: Provenance · built with Cosmos tools · public: anyone can look</p></div>
     <div class="fill" style="flex-direction:column;gap:1.3cqw">
-      <div class="cards c3 steps cmp3">
-        <div class="card" data-step="1"><span class="n">Step 1</span><h3>Private file stays off the chain</h3><p>Names, income: never on it.</p></div>
-        <div class="card" data-step="2"><span class="n">Step 2</span><h3>Only a fingerprint goes on</h3><p>Change <b>$80k → $85k</b>: no match.</p><span class="gl">fingerprint = hash</span></div>
-        <div class="card" data-step="3"><span class="n">Step 3</span><h3>2/3 of validators sign → final</h3><p>They lock up HASH tokens. No mining.</p><span class="gl">= proof of stake (CometBFT)</span></div>
-      </div>
+      <svg class="bc" viewBox="0 -8 1200 204" role="img" aria-label="The loan file stays off the chain; only its fingerprint and the new owner go into a block; validators check it and when two thirds sign, the record is final">
+        <defs><marker id="bca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#8E99AD"/></marker></defs>
+        <g data-step="1">
+          <text class="hd" x="0" y="12">1 · Stays off the chain</text>
+          <rect class="nd" x="0" y="28" width="232" height="128" rx="12"/>
+          <path class="doc" d="M22 46h30l10 10v40H22z M52 46v10h10"/>
+          <text class="tt" x="78" y="68">Loan file</text>
+          <text class="ms" x="78" y="88">private</text>
+          <text class="sb" x="22" y="122">name · income</text>
+          <text class="sb" x="22" y="144">home value <tspan class="b">$80k</tspan></text>
+          <text class="cap" x="0" y="182">Names and income never go on it</text>
+        </g>
+        <g data-step="2">
+          <path class="ln" d="M234 92H296" marker-end="url(#bca)"/>
+          <text class="ll" x="240" y="82">hash it</text>
+          <text class="hd" x="300" y="12">2 · Only a fingerprint goes on</text>
+          <rect class="nd blk" x="300" y="28" width="262" height="128" rx="12"/>
+          <text class="ms m" x="322" y="54">BLOCK</text>
+          <text class="tt w" x="322" y="84">Loan #123 → Anna</text>
+          <text class="sb g" x="322" y="112">fingerprint (hash)</text>
+          <text class="fp" x="322" y="140">7f3a…c91e</text>
+          <text class="cap bad" x="300" y="182">$80k → $85k gives 9b04…  ✗ no match</text>
+        </g>
+        <g data-step="3">
+          <path class="ln" d="M564 92H676" marker-end="url(#bca)"/>
+          <text class="ll" x="572" y="82">to validators</text>
+          <text class="hd" x="680" y="12">3 · 2/3 of validators sign → final</text>
+          <circle class="vd on" cx="752.0" cy="38.0" r="8"/><circle class="vd on" cx="779.0" cy="45.2" r="8"/><circle class="vd on" cx="798.8" cy="65.0" r="8"/><circle class="vd on" cx="806.0" cy="92.0" r="8"/><circle class="vd on" cx="798.8" cy="119.0" r="8"/><circle class="vd on" cx="779.0" cy="138.8" r="8"/><circle class="vd on" cx="752.0" cy="146.0" r="8"/><circle class="vd on" cx="725.0" cy="138.8" r="8"/><circle class="vd on" cx="705.2" cy="119.0" r="8"/><circle class="vd" cx="698.0" cy="92.0" r="8"/><circle class="vd" cx="705.2" cy="65.0" r="8"/><circle class="vd" cx="725.0" cy="45.2" r="8"/>
+          <text class="big" x="752" y="98" text-anchor="middle">2/3</text>
+          <text class="ms" x="752" y="116" text-anchor="middle">sign</text>
+          <text class="ms k" x="836" y="50">each one checks</text>
+          <text class="ck" x="836" y="78">✓ <tspan class="ct">owner</tspan></text>
+          <text class="ck" x="836" y="104">✓ <tspan class="ct">signature</tspan></text>
+          <text class="ck" x="836" y="130">✓ <tspan class="ct">not pledged</tspan></text>
+          <path class="ln" d="M958 92H994" marker-end="url(#bca)"/>
+          <rect class="nd fin" x="998" y="38" width="202" height="108" rx="12"/>
+          <text class="ms gd" x="1018" y="64">FINAL</text>
+          <text class="tt" x="1018" y="96">Loan #123</text>
+          <text class="sb" x="1018" y="124">owner: Anna ✓</text>
+          <text class="cap" x="680" y="182">100 validators lock up HASH · proof of stake (CometBFT) · no mining</text>
+        </g>
+      </svg>
       <span class="pill" data-step="4">Anyone can see it · only ID-checked wallets can use it</span>
       <p class="rlab" data-step="5">What it does well</p>
       <div class="good4" data-step="5">
@@ -781,8 +834,8 @@ p{ margin:0; }
       key:'File off the chain, fingerprint on it, final when 2/3 sign: one shared record of who owns each loan.',
       say:['To track who owns each loan, Figure built its own blockchain, called Provenance. It is public: anyone can look at it.',
            '» click: Step one. The loan file, with names and income, stays off the chain. Good for privacy.',
-           '» click: Step two. Only a fingerprint goes on the chain. In class we called it a hash. If someone changes 80,000 dollars to 85,000, the fingerprint no longer matches, so the change is caught.',
-           '» click: Step three. Validators confirm new records. They lock up HASH tokens: that is proof of stake. When two thirds of them sign, the record is final. The voting system is called CometBFT, from Cosmos. No mining, no waiting, unlike Bitcoin.',
+           '» click: Step two. Only a fingerprint goes on the chain, together with the new owner. In class we called it a hash. If someone changes 80,000 dollars to 85,000, the fingerprint no longer matches, so the change is caught.',
+           '» click: Step three. The block goes to the validators. Each one checks three things: does the seller own the loan, is the signature real, is the loan not already pledged. They lock up HASH tokens: that is proof of stake. When two thirds of them sign, the record is final: loan 123 now belongs to Anna. The voting system is called CometBFT, from Cosmos. No mining, no waiting, unlike Bitcoin.',
            '» click: So anyone can see it, but only ID-checked wallets can use it.',
            '» click: Does it make sense? Partly. What it does well: one record for everyone, so the seller, the buyer and the bank all read the same list. No loan can be pledged twice: that is the double-spend problem from class, but for loans. And the loan and the payment swap at the same moment, in cash or in YLDS, Figure\'s digital dollar.',
            '» click: And it is really used: 87 percent of Figure\'s loans in 2025, up from 2 percent.'],
